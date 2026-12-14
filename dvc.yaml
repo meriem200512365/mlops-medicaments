@@ -1,0 +1,61 @@
+stages:
+  ingest:
+    cmd: python -m src.ingest
+    deps:
+      - data/raw/ref-des-medicaments-cnops-2014.xlsx
+      - src/ingest.py
+      - src/config.py
+    outs:
+      - data/processed/medicaments.csv
+      - data/reports/qualite_donnees.json
+  split:
+    cmd: python -m src.split
+    deps:
+      - data/processed/medicaments.csv
+      - src/split.py
+      - src/config.py
+    params:
+      - seed
+      - test_size
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+  train:
+    cmd: python -m src.train
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - src/train.py
+      - src/features.py
+    params:
+      - seed
+      - mlflow_experiment
+    outs:
+      - data/reports/resultats.md
+      - data/reports/metrics.json
+  register:
+    cmd: python -m src.register
+    deps:
+      - data/reports/metrics.json
+      - src/register.py
+    params:
+      - model_registry_name
+    outs:
+      - model/model.joblib
+      - model/metadata.json
+  monitor:
+    cmd: python -m src.monitor
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - model/model.joblib
+      - src/monitor.py
+      - src/config.py
+    params:
+      - drift_share_threshold
+      - f1_threshold
+      - simulate_drift
+    outs:
+      - data/reports/derive_reference_vs_test.html
+      - data/reports/derive_simulee.html
+      - data/reports/monitoring.json

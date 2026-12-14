@@ -1,0 +1,20 @@
+{
+  "lignes": 5917,
+  "colonnes": 5917,
+  "valeurs_manquantes": {
+    "DOSAGE1": 946,
+    "UNITE_DOSAGE1": 171,
+    "DOSAGE1_TEXTE": 181
+  },
+  "prix_nuls": {
+    "PPV": 208,
+    "PH": 421,
+    "PRIX_BR": 27
+  },
+  "doublons_hors_code": 692,
+  "repartition_cible": {
+    "P": 3031,
+    "G": 2886
+  },
+  "codes_uniques": true
+}

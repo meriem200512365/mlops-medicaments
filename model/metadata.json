@@ -1,0 +1,8 @@
+{
+  "run_id": "e898db6365b44991b7e2172378afd4e6",
+  "f1_macro": 0.7976399929186674,
+  "date_utc": "2026-12-14T22:09:27.923788+00:00",
+  "model": "LinearSVC_sans_DCI1",
+  "type": "ablation",
+  "features_desactivees": "DCI1"
+}

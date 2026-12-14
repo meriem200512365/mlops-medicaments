@@ -1,0 +1,8 @@
+[core]
+    no_scm = True
+    site_cache_dir = .dvc/site-cache
+    remote = localdemo
+[cache]
+    dir = ../.dvc/cache
+[remote "localdemo"]
+    url = ../dvc-remote

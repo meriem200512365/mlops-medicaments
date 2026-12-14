@@ -1,0 +1,7 @@
+seed: 42
+test_size: 0.2
+mlflow_experiment: "medicaments-princeps-generique"
+model_registry_name: "MedicamentClassifier"
+drift_share_threshold: 0.6
+f1_threshold: 0.75
+simulate_drift: true

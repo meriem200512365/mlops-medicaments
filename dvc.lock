@@ -1,0 +1,150 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python -m src.ingest
+    deps:
+    - path: data/raw/ref-des-medicaments-cnops-2014.xlsx
+      hash: md5
+      md5: 68a57c72d5eeb4c5256fba3322393d32
+      size: 530243
+    - path: src/config.py
+      hash: md5
+      md5: 95b2a2726df40aa8d0fd71e189ec3308
+      size: 734
+    - path: src/ingest.py
+      hash: md5
+      md5: 545f36b73e1399924c03ef01b1a20f82
+      size: 3739
+    outs:
+    - path: data/processed/medicaments.csv
+      hash: md5
+      md5: a898ddb481322518efb5439dbd4b7e13
+      size: 597117
+    - path: data/reports/qualite_donnees.json
+      hash: md5
+      md5: 4f74cb163daaf524640e6030ba1b7b19
+      size: 345
+  split:
+    cmd: python -m src.split
+    deps:
+    - path: data/processed/medicaments.csv
+      hash: md5
+      md5: a898ddb481322518efb5439dbd4b7e13
+      size: 597117
+    - path: src/config.py
+      hash: md5
+      md5: 95b2a2726df40aa8d0fd71e189ec3308
+      size: 734
+    - path: src/split.py
+      hash: md5
+      md5: dea0625702d3a78b3e485a3ceaee3def
+      size: 1459
+    params:
+      params.yaml:
+        seed: 42
+        test_size: 0.2
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 19d3f36f33ed89a0faacf8ffe917f406
+      size: 117593
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 9fbf09ec4b34952a20bd0138060601e1
+      size: 479642
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 19d3f36f33ed89a0faacf8ffe917f406
+      size: 117593
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 9fbf09ec4b34952a20bd0138060601e1
+      size: 479642
+    - path: src/features.py
+      hash: md5
+      md5: 9cddc8b867f9b21ae2bc25f84ef7e04a
+      size: 2067
+    - path: src/train.py
+      hash: md5
+      md5: 95722d88a4074a57b8fa7ee1c8ff9121
+      size: 5430
+    params:
+      params.yaml:
+        mlflow_experiment: medicaments-princeps-generique
+        seed: 42
+    outs:
+    - path: data/reports/metrics.json
+      hash: md5
+      md5: 15c5633777448264dede795dbdf1beb5
+      size: 2005
+    - path: data/reports/resultats.md
+      hash: md5
+      md5: 60c9d7509543becb355ab91f9d08eea4
+      size: 969
+  register:
+    cmd: python -m src.register
+    deps:
+    - path: data/reports/metrics.json
+      hash: md5
+      md5: 15c5633777448264dede795dbdf1beb5
+      size: 2005
+    - path: src/register.py
+      hash: md5
+      md5: 32d092c5bdecef7094457e863241a7ec
+      size: 1829
+    params:
+      params.yaml:
+        model_registry_name: MedicamentClassifier
+    outs:
+    - path: model/metadata.json
+      hash: md5
+      md5: 59e21a99019d303f8c0444af5a415090
+      size: 231
+    - path: model/model.joblib
+      hash: md5
+      md5: 90b1368b0ad3e22f8e827875da79c7d8
+      size: 404918
+  monitor:
+    cmd: python -m src.monitor
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 19d3f36f33ed89a0faacf8ffe917f406
+      size: 117593
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 9fbf09ec4b34952a20bd0138060601e1
+      size: 479642
+    - path: model/model.joblib
+      hash: md5
+      md5: 90b1368b0ad3e22f8e827875da79c7d8
+      size: 404918
+    - path: src/config.py
+      hash: md5
+      md5: 95b2a2726df40aa8d0fd71e189ec3308
+      size: 734
+    - path: src/monitor.py
+      hash: md5
+      md5: f3310bf0f1cc357cb970ab1c119d0d49
+      size: 3449
+    params:
+      params.yaml:
+        drift_share_threshold: 0.6
+        f1_threshold: 0.75
+        simulate_drift: true
+    outs:
+    - path: data/reports/derive_reference_vs_test.html
+      hash: md5
+      md5: 27f67307df33385e0edf4876e41e6e65
+      size: 3778596
+    - path: data/reports/derive_simulee.html
+      hash: md5
+      md5: 5a0e343b949a15c4a2e29fac2f23843b
+      size: 3670737
+    - path: data/reports/monitoring.json
+      hash: md5
+      md5: 799b37cc5580f9f0ccb8c05a01a927e5
+      size: 161

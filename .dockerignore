@@ -1,0 +1,11 @@
+.git
+.venv
+__pycache__
+.pytest_cache
+mlruns
+.dvc
+data/raw
+data/processed
+data/reports
+tests
+*.xlsx

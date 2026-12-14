@@ -1,0 +1,6 @@
+{
+  "derive_observee_part": 0.5454545454545454,
+  "derive_simulee_part": 0.8181818181818182,
+  "f1_courant": 0.7976399929186674,
+  "retrain_needed": false
+}

@@ -1,0 +1,84 @@
+[
+  {
+    "modele": "LogisticRegression",
+    "type": "comparaison",
+    "f1_macro": 0.7772763512849358,
+    "precision": 0.7780670055735898,
+    "rappel": 0.77771951901566,
+    "accuracy": 0.7773037542662116,
+    "disabled": []
+  },
+  {
+    "modele": "LinearSVC",
+    "type": "comparaison",
+    "f1_macro": 0.78327077029707,
+    "precision": 0.7833478944609471,
+    "rappel": 0.783417225950783,
+    "accuracy": 0.7832764505119454,
+    "disabled": []
+  },
+  {
+    "modele": "RandomForest",
+    "type": "comparaison",
+    "f1_macro": 0.7442323679314621,
+    "precision": 0.7458863033182305,
+    "rappel": 0.7442382084265473,
+    "accuracy": 0.7448805460750854,
+    "disabled": []
+  },
+  {
+    "modele": "GradientBoosting",
+    "type": "comparaison",
+    "f1_macro": 0.6981812328987607,
+    "precision": 0.7016545835156647,
+    "rappel": 0.6986682046979866,
+    "accuracy": 0.6996587030716723,
+    "disabled": []
+  },
+  {
+    "modele": "sans_NOM",
+    "type": "ablation",
+    "f1_macro": 0.6860059115595742,
+    "precision": 0.6861580044971048,
+    "rappel": 0.6861775260999254,
+    "accuracy": 0.6860068259385665,
+    "disabled": [
+      "NOM"
+    ]
+  },
+  {
+    "modele": "sans_prix",
+    "type": "ablation",
+    "f1_macro": 0.7730368817251271,
+    "precision": 0.7733268852038735,
+    "rappel": 0.7732918530947055,
+    "accuracy": 0.773037542662116,
+    "disabled": [
+      "PPV",
+      "PH",
+      "PRIX_BR"
+    ]
+  },
+  {
+    "modele": "sans_remboursement",
+    "type": "ablation",
+    "f1_macro": 0.784128278397612,
+    "precision": 0.7842721794569343,
+    "rappel": 0.7843144108873974,
+    "accuracy": 0.7841296928327645,
+    "disabled": [
+      "TAUX_REMBOURSEMENT"
+    ]
+  },
+  {
+    "modele": "sans_DCI1",
+    "type": "ablation",
+    "f1_macro": 0.7976399929186674,
+    "precision": 0.797858319604613,
+    "rappel": 0.7975624533929904,
+    "accuracy": 0.7977815699658704,
+    "disabled": [
+      "DCI1"
+    ]
+  }
+]

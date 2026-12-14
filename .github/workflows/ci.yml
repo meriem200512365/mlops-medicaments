@@ -17,7 +17,7 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: pytest -q
+      - run: python -m pytest -q
       - run: docker build -t mlops-medicaments:ci .
       - name: Login to GHCR
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

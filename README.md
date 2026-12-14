@@ -28,7 +28,7 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-La liste versionnée se trouve dans `requirements.txt` (une dépendance par ligne). Pour DVC, le remote de démonstration est le dossier local `../dvc-remote`.
+La liste versionnée se trouve dans `requirements.txt` (une dépendance par ligne). Pour DVC, le remote de démonstration est le dossier local `../dvc-remote` à côté du dépôt. Dans `.dvc/config`, le chemin est `../../dvc-remote`, relatif au dossier `.dvc`.
 
 Le dépôt inclut le classeur source et le modèle exporté afin que les tests CI et l'image Docker fonctionnent après un clone. Le remote DVC est local à la machine et n'est pas hébergé sur GitHub; `dvc repro` reconstruit les sorties à partir du classeur présent dans le dépôt.
 
@@ -105,4 +105,3 @@ Les zéros de prix observés sont rapportés dans `data/reports/qualite_donnees.
 `python -m src.monitor` compare `train.csv` à `test.csv` et génère `derive_reference_vs_test.html`. Il produit aussi `derive_simulee.html` en multipliant les prix par 1,3 avec du bruit et en filtrant certaines formes. Cette dérive est **simulée faute de données de production**. Le script affiche `RETRAIN NEEDED` et retourne un code non nul si la part des colonnes dérivées dépasse `drift_share_threshold` ou si le F1 courant passe sous `f1_threshold`. `make retrain` relance entraînement et export.
 
 Limites : le référentiel date de 2014; le nom et les prix/remboursements peuvent révéler indirectement la cible (les ablations sont à comparer); les doublons métier sont gérés par un split groupé, qui peut modifier la proportion exacte du test; les scores ne garantissent pas les performances sur un référentiel actuel. Aucun usage médical n'est visé.
-

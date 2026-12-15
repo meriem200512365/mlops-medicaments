@@ -12,7 +12,7 @@ train:
 register:
 	$(PYTHON) -m src.register
 serve:
-	$(PYTHON) -m uvicorn app.main:app --reload
+	$(PYTHON) -m uvicorn app.main:app
 test:
 	$(PYTHON) -m pytest -q
 docker-build:

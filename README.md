@@ -66,8 +66,10 @@ Puis visitez [http://127.0.0.1:5000](http://127.0.0.1:5000). Le gagnant est expo
 ## API
 
 ```powershell
-python -m uvicorn app.main:app --reload
+python -m uvicorn app.main:app
 ```
+
+Le serveur démarre sans rechargement automatique. Cela évite que WatchFiles surveille `.venv/` dans ce dossier OneDrive et interrompe le processus à chaque changement de fichier.
 
 Ouvrez [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). Exemple :
 

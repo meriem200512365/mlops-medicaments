@@ -1,11 +1,24 @@
 """Interface Streamlit pour classifier un médicament en princeps/générique."""
 from __future__ import annotations
 
+import json
+
 import streamlit as st
 from fastapi import HTTPException
 from pydantic import ValidationError
 
 from app.main import Medicament, model, predict_one
+from src.config import MODEL_DIR
+
+try:
+    MODEL_METADATA = json.loads((MODEL_DIR / "metadata.json").read_text(encoding="utf-8"))
+except (OSError, json.JSONDecodeError):
+    MODEL_METADATA = {}
+DISABLED_FEATURES = {
+    value.strip()
+    for value in MODEL_METADATA.get("features_desactivees", "").split(",")
+    if value.strip()
+}
 
 st.set_page_config(
     page_title="Classif Médicaments",
@@ -20,20 +33,14 @@ st.markdown(
       .block-container {max-width: 1120px; padding-top: 2.2rem; padding-bottom: 3rem;}
       [data-testid="stAppViewContainer"] {background: #f5f7fb;}
       [data-testid="stSidebar"] {background: #eef2f8;}
-      .hero {
-        padding: 1.7rem 2rem; border-radius: 20px; color: white;
-        background: linear-gradient(115deg, #123b62 0%, #176b73 100%);
-        margin-bottom: 1.4rem;
-      }
+      .hero {padding: 1.7rem 2rem; border-radius: 20px; color: white;
+        background: linear-gradient(115deg, #123b62 0%, #176b73 100%); margin-bottom: 1.4rem;}
       .hero h1 {color: white; margin: 0 0 .45rem 0; font-size: 2rem;}
       .hero p {color: #e2f1f2; margin: 0; font-size: 1rem;}
-      div[data-testid="stForm"] {
-        background: white; border: 1px solid #e2e8f0; border-radius: 16px;
-        padding: 1.35rem 1.5rem;
-      }
+      div[data-testid="stForm"] {background: white; border: 1px solid #e2e8f0;
+        border-radius: 16px; padding: 1.35rem 1.5rem;}
       div.stButton > button, div[data-testid="stFormSubmitButton"] > button {
-        border-radius: 10px; min-height: 2.8rem; font-weight: 650;
-      }
+        border-radius: 10px; min-height: 2.8rem; font-weight: 650;}
       .small-note {color: #526174; font-size: .92rem;}
     </style>
     """,
@@ -58,11 +65,18 @@ with st.sidebar:
         st.error("Modèle introuvable. Exécute l’entraînement et l’enregistrement.")
     else:
         st.success("Modèle chargé et prêt.")
+        if MODEL_METADATA:
+            st.caption(
+                f"Modèle : {MODEL_METADATA.get('model', 'inconnu')} · "
+                f"F1 macro : {MODEL_METADATA.get('f1_macro', 0):.3f}"
+            )
+            if DISABLED_FEATURES:
+                st.info("Variables ignorées par ce modèle : " + ", ".join(sorted(DISABLED_FEATURES)))
     st.caption(
-        "Le modèle a été entraîné sur un référentiel de 2014. "
-        "Cette estimation ne constitue pas un avis médical ni une recommandation de traitement."
+        "Entraîné sur un référentiel de 2014. Cette estimation ne constitue "
+        "ni un avis médical ni une recommandation de traitement."
     )
-    st.markdown("[Documentation API] (http://127.0.0.1:8000/docs)")
+    st.markdown("[Documentation API](http://127.0.0.1:8000/docs)")
 
 st.markdown("### Décrire le médicament")
 st.markdown(
@@ -75,7 +89,11 @@ with st.form("medicament_form", clear_on_submit=False):
     c1, c2 = st.columns(2)
     with c1:
         nom = st.text_input("Nom commercial", placeholder="Ex. nom figurant sur la boîte")
-        dci1 = st.text_input("DCI / substance active", placeholder="Ex. substance active")
+        dci1 = (
+            None
+            if "DCI1" in DISABLED_FEATURES
+            else st.text_input("DCI / substance active", placeholder="Ex. substance active")
+        )
     with c2:
         forme = st.text_input("Forme pharmaceutique", placeholder="Ex. COMPRIME, SIROP")
         presentation = st.text_input("Présentation", placeholder="Ex. boîte de 20")
@@ -125,7 +143,7 @@ if submitted:
         try:
             medicament = Medicament(
                 nom=nom.strip() or None,
-                dci1=dci1.strip() or None,
+                dci1=(dci1.strip() or None) if isinstance(dci1, str) else None,
                 dosage1=dosage1,
                 unite_dosage1=unite_dosage1.strip() or None,
                 forme=forme.strip() or None,
@@ -156,7 +174,7 @@ if submitted:
             with st.expander("Voir le résumé des informations saisies"):
                 st.json({
                     "Nom": nom or "Non renseigné",
-                    "DCI": dci1 or "Non renseignée",
+                    "DCI": (dci1 or "Non renseignée") if isinstance(dci1, str) else "Non utilisée par ce modèle",
                     "Dosage": f"{dosage1:g} {unite_dosage1}".strip() if dosage1 is not None else "Non renseigné",
                     "Forme": forme or "Non renseignée",
                     "Présentation": presentation or "Non renseignée",

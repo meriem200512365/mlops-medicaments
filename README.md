@@ -63,6 +63,16 @@ python -m mlflow ui --backend-store-uri ./mlruns --host 127.0.0.1 --port 5000
 
 Puis visitez [http://127.0.0.1:5000](http://127.0.0.1:5000). Le gagnant est exporté dans `model/` et enregistré dans le registre avec l'alias `production`.
 
+## Application Streamlit
+
+L'interface de classification se lance indépendamment de l'API FastAPI :
+
+```powershell
+python -m streamlit run app/streamlit_app.py
+```
+
+Streamlit affiche le formulaire sur [http://localhost:8501](http://localhost:8501). L'interface utilise le même modèle exporté que l'API et consigne les prédictions dans `data/reports/predictions_log.csv`.
+
 ## API
 
 ```powershell
